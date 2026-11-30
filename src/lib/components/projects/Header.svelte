@@ -22,6 +22,7 @@
 
   let dropdownOpen = $state(false);
   let showDeleteModal = $state(false);
+  let isDeleting = $state(false);
   let showSharingModal = $state(false);
   let idCopied = $state(false);
   let confirmationText = $state("");
@@ -85,7 +86,8 @@
   });
 
   async function handleDeleteConfirm() {
-    if (!isDeleteEnabled) return;
+    if (!isDeleteEnabled || isDeleting) return;
+    isDeleting = true;
     try {
       await deleteProject(project.id);
       await goto("/");
@@ -93,6 +95,7 @@
     } catch (error) {
       console.error("Failed to delete project:", error);
     } finally {
+      isDeleting = false;
       showDeleteModal = false;
       confirmationText = "";
     }
@@ -208,7 +211,13 @@
 
 <!-- Delete confirmation modal -->
 {#if showDeleteModal}
-  <BaseAlertDialog bind:open={showDeleteModal}>
+  <BaseAlertDialog
+    bind:open={showDeleteModal}
+    noClose={isDeleting}
+    contentProps={{ onEscapeKeydown: (event) => {
+      if (isDeleting) event.preventDefault();
+    } }}
+  >
     {#snippet title()}
       {t("project.delete-project", { fallback: "Delete project" })}
     {/snippet}
@@ -237,15 +246,21 @@
       />
     {/snippet}
     {#snippet footer()}
-      <button class="btn btn-secondary" onclick={handleDeleteCancel}>
+      <button class="btn btn-secondary" onclick={handleDeleteCancel} disabled={isDeleting}>
         {t("common.cancel", { fallback: "Cancel" })}
       </button>
       <button
         class="btn btn-danger"
         onclick={handleDeleteConfirm}
-        disabled={!isDeleteEnabled}
+        disabled={!isDeleteEnabled || isDeleting}
+        aria-busy={isDeleting}
       >
-        {t("common.delete", { fallback: "Delete" })}
+        {#if isDeleting}
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          <span class="visually-hidden">{t("common.deleting", { fallback: "Deleting…" })}</span>
+        {:else}
+          {t("common.delete", { fallback: "Delete" })}
+        {/if}
       </button>
     {/snippet}
   </BaseAlertDialog>

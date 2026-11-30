@@ -4,6 +4,8 @@
   import AppHeader from "$lib/components/projects/AppHeader.svelte";
   import StartFromHere from "$lib/components/projects/StartFromHere.svelte";
   import BaseAlertDialog from "$lib/components/base/BaseAlertDialog.svelte";
+  import BaseButton from "$lib/components/base/BaseButton.svelte";
+  import BaseModal from "$lib/components/base/BaseModal.svelte";
   import AppSettingsModal from "$lib/components/projects/AppSettingsModal.svelte";
   import ProjectCreate from "$lib/components/projects/ProjectCreate.svelte";
   import ProjectImport from "$lib/components/projects/ProjectImport.svelte";
@@ -23,10 +25,31 @@
 
   let newProjectOpen = $state(false);
   let importProjectOpen = $state(false);
+  let sampleImportOpen = $state(false);
+  let sampleImporting = $state(false);
+  let sampleCanceling = $state(false);
+  let sampleProgress = $state({ phase: "download", percent: 0 });
+  let sampleImportError = $state("");
   let syncProjectOpen = $state(false);
   let projects = $state([]);
   let search = $state("");
   let appSettingsOpen = $state(false);
+
+  const samplePhaseLabels = {
+    download: "Downloading the sample project…",
+    check: "Checking the sample project…",
+    extract: "Extracting the sample project…",
+    database: "Importing project data…",
+    assets: "Copying project files…",
+    finish: "Finishing the import…",
+    commit: "Saving the sample project…"
+  };
+  const sampleProgressLabel = $derived(sampleCanceling
+    ? t("onboarding.sample-canceling", { fallback: "Canceling and cleaning up…" })
+    : t(`onboarding.sample-progress-${sampleProgress.phase}`, {
+        fallback: samplePhaseLabels[sampleProgress.phase]
+      }));
+  const sampleCanCancel = $derived(sampleImporting && !sampleCanceling && sampleProgress.phase !== "commit");
 
   const filteredProjects = $derived(
     projects.filter(
@@ -93,7 +116,7 @@
     }
   }
 
-  async function handleImported({ projectId, metadata }) {
+  async function handleImported({ projectId }) {
     importProjectOpen = false;
     await invalidateAll();
 
@@ -106,6 +129,54 @@
       await goto(path);
     } catch (err) {
       console.error('[Projects] Navigation failed', err);
+    }
+  }
+
+  async function handleDownloadSample() {
+    if (sampleImporting) return;
+    sampleImportOpen = true;
+    sampleProgress = { phase: "download", percent: 0 };
+    sampleImportError = "";
+    sampleImporting = true;
+
+    let unsubscribe;
+    try {
+      unsubscribe = window.api.onSampleImportProgress((progress) => {
+        sampleProgress = progress;
+      });
+      const result = await window.api.importSampleProject();
+      if (!result.canceled) {
+        sampleProgress = { phase: "commit", percent: null };
+        await handleImported({ projectId: result.project_id });
+      }
+      sampleImportOpen = false;
+    } catch (error) {
+      console.error("[Projects] Sample import failed", error);
+      sampleImportError = error.message;
+    } finally {
+      unsubscribe?.();
+      sampleCanceling = false;
+      sampleImporting = false;
+    }
+  }
+
+  async function handleCancelSampleImport() {
+    if (!sampleCanCancel) return;
+    sampleCanceling = true;
+
+    try {
+      const { accepted } = await window.api.cancelSampleImport();
+      // The import response arrives after rollback and cleanup finish.
+      if (!accepted) sampleCanceling = false;
+    } catch (error) {
+      sampleCanceling = false;
+      console.error("[Projects] Could not cancel sample import", error);
+      addToast({
+        data: {
+          title: t("onboarding.sample-cancel-failed", { fallback: "Could not cancel the sample import" }),
+          type: "error"
+        }
+      });
     }
   }
 
@@ -174,6 +245,8 @@
           onCreateProject={handleNewProject}
           onImportProject={() => { importProjectOpen = true; }}
           onJoinProject={() => { syncProjectOpen = true; }}
+          onDownloadSample={handleDownloadSample}
+          {sampleImporting}
         />
       </div>
 
@@ -200,6 +273,8 @@
           onCreateProject={handleNewProject}
           onImportProject={() => { importProjectOpen = true; }}
           onJoinProject={() => { syncProjectOpen = true; }}
+          onDownloadSample={handleDownloadSample}
+          {sampleImporting}
         />
       </div>
 
@@ -242,6 +317,68 @@
       <ProjectImport onImported={handleImported}></ProjectImport>
     {/snippet}
   </BaseAlertDialog>
+{/if}
+
+{#if sampleImportOpen}
+  {#snippet sampleImportActions()}
+    {#if sampleImportError}
+      <BaseButton
+        text={t("common.retry", { fallback: "Retry" })}
+        class="btn btn-primary"
+        onClick={handleDownloadSample}
+      />
+    {:else}
+      <BaseButton
+        text={t("common.cancel", { fallback: "Cancel" })}
+        title={sampleCanceling ? sampleProgressLabel : ""}
+        class="btn btn-secondary"
+        disabled={!sampleCanCancel}
+        loading={sampleCanceling}
+        onClick={handleCancelSampleImport}
+      />
+    {/if}
+  {/snippet}
+  <BaseModal
+    bind:isOpen={sampleImportOpen}
+    dialogClass="modal-dialog-centered"
+    noClose={sampleImporting}
+    actions={sampleImportActions}
+  >
+    {#snippet header()}
+      {t("onboarding.download-sample", { fallback: "Download a sample project" })}
+    {/snippet}
+    {#snippet body()}
+      {#if sampleImportError}
+        <div class="alert alert-danger mb-0" role="alert">
+          <strong>{t("onboarding.sample-import-failed", { fallback: "Could not import the sample project" })}</strong>
+          <div>{sampleImportError}</div>
+        </div>
+      {:else}
+        <div class="d-flex justify-content-between gap-2 mb-2 fs-7 text-body-secondary">
+          <span role="status">{sampleProgressLabel}</span>
+          {#if sampleProgress.percent != null}
+            <span aria-hidden="true">{sampleProgress.percent}%</span>
+          {/if}
+        </div>
+        <div
+          class="progress"
+          role="progressbar"
+          aria-label={sampleProgressLabel}
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={sampleProgress.percent ?? undefined}
+          style="height: 10px;"
+        >
+          <div
+            class="progress-bar bg-primary"
+            class:progress-bar-striped={sampleProgress.percent == null}
+            style:transition="none"
+            style:width={`${sampleProgress.percent ?? 100}%`}
+          ></div>
+        </div>
+      {/if}
+    {/snippet}
+  </BaseModal>
 {/if}
 
 {#if syncProjectOpen}

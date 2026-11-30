@@ -10,10 +10,11 @@
         dialogClass = "",
         dialogStyle = "",
         contentStyle = "",
+        noClose = false,
     } = $props();
 
     function closeModal() {
-        isOpen = false;
+        if (!noClose) isOpen = false;
     }
 
     // Close modal on escape key press
@@ -46,20 +47,24 @@
                     <div class="modal-title fs-5">
                         {@render header()}
                     </div>
-                    <BaseButton
-                        icon="x"
-                        onClick={closeModal}
-                        class="btn-close"
-                    />
+                    {#if !noClose}
+                        <BaseButton
+                            icon="x"
+                            onClick={closeModal}
+                            class="btn-close"
+                        />
+                    {/if}
                 </div>
 
                 <div class="modal-body">
                     {@render body()}
                 </div>
 
-                <div class="modal-footer">
-                    {@render actions()}
-                </div>
+                {#if actions}
+                    <div class="modal-footer">
+                        {@render actions()}
+                    </div>
+                {/if}
             </div>
         </div>
     </div>

@@ -634,6 +634,61 @@
                            },
                            {
                                "namespace":  "onboarding",
+                               "key":  "importing-sample",
+                               "value":  "Download e importazione del progetto di esempio…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-download",
+                               "value":  "Download del progetto di esempio…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-check",
+                               "value":  "Verifica del progetto di esempio…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-extract",
+                               "value":  "Estrazione del progetto di esempio…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-database",
+                               "value":  "Importazione dei dati del progetto…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-assets",
+                               "value":  "Copia dei file del progetto…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-finish",
+                               "value":  "Completamento dell’importazione…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-commit",
+                               "value":  "Salvataggio del progetto di esempio…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-canceling",
+                               "value":  "Annullamento e pulizia in corso…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-cancel-failed",
+                               "value":  "Impossibile annullare l’importazione del progetto di esempio"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-import-failed",
+                               "value":  "Impossibile importare il progetto di esempio"
+                           },
+                           {
+                               "namespace":  "onboarding",
                                "key":  "download-sample-desc",
                                "value":  "Esplora Okpan con un progetto di esempio pronto all'uso, pre-caricato con dati."
                            },
@@ -2314,6 +2369,11 @@
                              "namespace":  "common",
                              "key":  "cancel",
                              "value":  "Annulla"
+                         },
+                         {
+                             "namespace":  "common",
+                             "key":  "retry",
+                             "value":  "Riprova"
                          },
                          {
                              "namespace":  "common",

@@ -201,6 +201,13 @@ contextBridge.exposeInMainWorld('api', {
         * @returns {Promise.<{success: boolean, error: (string|undefined)}>}
      */
     restoreBackup: (options) => ipcRenderer.invoke('backup-restore', options),
+    importSampleProject: () => ipcRenderer.invoke('backup-import-sample'),
+    cancelSampleImport: () => ipcRenderer.invoke('backup-cancel-sample-import'),
+    onSampleImportProgress: (callback) => {
+        const subscription = (_event, progress) => callback(progress);
+        ipcRenderer.on('sample-import-progress', subscription);
+        return () => ipcRenderer.removeListener('sample-import-progress', subscription);
+    },
 
     // --- AI suggestions ---
     /**

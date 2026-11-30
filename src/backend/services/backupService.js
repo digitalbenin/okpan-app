@@ -9,6 +9,12 @@ import path from 'path';
 import os from 'os';
 import fs from 'fs';
 import fsPromises from 'fs/promises';
+import { on, once } from 'node:events';
+import { addAbortSignal, PassThrough } from 'node:stream';
+import { buffer } from 'node:stream/consumers';
+import { pipeline } from 'node:stream/promises';
+import { setImmediate } from 'node:timers/promises';
+import { promisify } from 'node:util';
 import yazl from 'yazl';
 import yauzl from 'yauzl';
 import { eq, inArray } from 'drizzle-orm';
@@ -17,6 +23,7 @@ import { copyFileIfExists, ensureDir, readJsonFile, removePathQuietly, removePat
 import {
   normalizeProjectAssetRow,
   normalizeProjectAssetRows,
+  resolveAssetBasePath,
   resolveProjectAssetPath,
 } from '../utils/assetPaths.js';
 
@@ -105,12 +112,16 @@ const formatValue = (val) => {
   return `'${sqlEscape(String(val))}'`;
 };
 
-async function normalizeRestoredAssetTableRows(table, projectId, { db }) {
+async function normalizeRestoredAssetTableRows(table, projectId, { db, signal }) {
   const assetRows = await db.select().from(table)
     .where(eq(table.project_id, projectId))
     .execute();
 
-  for (const assetRow of assetRows) {
+  for (const [index, assetRow] of assetRows.entries()) {
+    if (signal && index % 32 === 0) {
+      await setImmediate();
+      signal.throwIfAborted();
+    }
     const normalizedAssetRow = normalizeProjectAssetRow(assetRow, projectId);
     await db.update(table)
       .set({
@@ -122,9 +133,9 @@ async function normalizeRestoredAssetTableRows(table, projectId, { db }) {
   }
 }
 
-async function normalizeRestoredAssetRows(projectId, { db }) {
-  await normalizeRestoredAssetTableRows(dbSchema.assets, projectId, { db });
-  await normalizeRestoredAssetTableRows(dbSchema.genericAssets, projectId, { db });
+async function normalizeRestoredAssetRows(projectId, context) {
+  await normalizeRestoredAssetTableRows(dbSchema.assets, projectId, context);
+  await normalizeRestoredAssetTableRows(dbSchema.genericAssets, projectId, context);
 }
 
 const generateInsertStatements = (tableName, rows) => {
@@ -793,41 +804,61 @@ export async function createProjectBackup(options, { db }) {
   };
 }
 
-async function extractZipToFolder(zipPath, destFolder) {
-  await ensureDir(destFolder);
-  
-  return new Promise((resolve, reject) => {
-    yauzl.open(zipPath, { lazyEntries: true }, (err, zipfile) => {
-      if (err) return reject(err);
+const openZip = promisify(yauzl.open);
 
-      zipfile.readEntry();
-      
-      zipfile.on('entry', (entry) => {
-        if (/\/$/.test(entry.fileName)) {
-          zipfile.readEntry();
-        } else {
-          zipfile.openReadStream(entry, async (err, readStream) => {
-            if (err) return reject(err);
-            
-            const destPath = path.join(destFolder, entry.fileName);
-            await ensureDir(path.dirname(destPath));
-            
-            const writeStream = fs.createWriteStream(destPath);
-            readStream.pipe(writeStream);
-            
-            writeStream.on('close', () => {
-              zipfile.readEntry();
-            });
-            
-            writeStream.on('error', reject);
-          });
-        }
-      });
-      
-      zipfile.on('end', () => resolve(true));
-      zipfile.on('error', reject);
+async function* readZipEntries(zipPath, signal) {
+  signal?.throwIfAborted();
+  const zip = await openZip(zipPath, { lazyEntries: true, autoClose: false });
+  const entries = on(zip, 'entry');
+  const openRawStream = promisify(zip.openReadStream.bind(zip));
+  async function openReadStream(entry) {
+    const source = await openRawStream(entry);
+    // Older yauzl streams do not emit close when destroyed. Give pipeline a modern stream.
+    const stream = new PassThrough();
+    source.on('error', (error) => stream.destroy(error));
+    stream.once('close', () => {
+      if (!source.readableEnded) source.destroy();
     });
-  });
+    return source.pipe(stream);
+  }
+  try {
+    for (let index = 0; index < zip.entryCount; index++) {
+      signal?.throwIfAborted();
+      zip.readEntry();
+      const { value: [entry] } = await entries.next();
+      signal?.throwIfAborted();
+      yield { entry, openReadStream, percent: Math.floor((index + 1) / zip.entryCount * 100) };
+    }
+  } finally {
+    const closed = once(zip, 'close');
+    zip.close();
+    try {
+      await closed;
+    } finally {
+      await entries.return();
+    }
+  }
+}
+
+async function extractZipToFolder(zipPath, destFolder, onProgress, signal) {
+  let lastPercent = 0;
+  for await (const { entry, openReadStream, percent } of readZipEntries(zipPath, signal)) {
+    if (!entry.fileName.endsWith('/')) {
+      const destPath = path.join(destFolder, entry.fileName);
+      await ensureDir(path.dirname(destPath));
+      try {
+        const readStream = await openReadStream(entry);
+        await pipeline(readStream, fs.createWriteStream(destPath), { signal });
+      } catch (error) {
+        signal?.throwIfAborted();
+        throw error;
+      }
+    }
+    if (percent !== lastPercent) {
+      onProgress?.({ phase: 'extract', percent });
+      lastPercent = percent;
+    }
+  }
 }
 
 /**
@@ -853,69 +884,143 @@ export async function checkProjectExists(project_id, { db }) {
  * Inspect a backup archive and return its metadata and validation state.
  * @memberof backend.services.backupService
  * @param {string} filePath - Backup file path.
- * @param {Object} db - Database handle.
+ * @param {Object} context - Inspection context.
+ * @param {Object} context.db - Database handle.
+ * @param {AbortSignal} [context.signal] - Cancellation signal.
  * @returns {Promise<Object>}
  */
-export async function inspectBackupFile(filePath, { db }) {
+export async function inspectBackupFile(filePath, { db, signal }) {
   if (!fs.existsSync(filePath)) {
     throw new Error('Backup file not found');
   }
 
-  return new Promise((resolve, reject) => {
-    yauzl.open(filePath, { lazyEntries: true }, (err, zipfile) => {
-      if (err) return reject(err);
+  let metadata;
+  for await (const { entry, openReadStream } of readZipEntries(filePath, signal)) {
+    if (entry.fileName !== 'metadata.json') continue;
+    try {
+      const stream = await openReadStream(entry);
+      const content = await buffer(signal ? addAbortSignal(signal, stream) : stream);
+      metadata = JSON.parse(content.toString('utf-8'));
+    } catch (error) {
+      signal?.throwIfAborted();
+      throw error;
+    }
+    break;
+  }
 
-      let metadataContent = null;
+  if (!metadata) throw new Error('Invalid backup file: missing metadata.json');
+  signal?.throwIfAborted();
+  const projectExists = await checkProjectExists(metadata.project_id, { db });
+  return { success: true, metadata, projectExists };
+}
 
-      zipfile.readEntry();
+async function restoreBackupStatements(statements, { db, preserveProjectRow, onProgress, signal }) {
+  let lastPercent = 0;
+  onProgress?.({ phase: 'database', percent: 0 });
 
-      zipfile.on('entry', (entry) => {
-        if (entry.fileName === 'metadata.json') {
-          zipfile.openReadStream(entry, (err, readStream) => {
-            if (err) return reject(err);
+  for (const [index, rawStmt] of statements.entries()) {
+    if (signal && index % 32 === 0) {
+      await setImmediate();
+      signal.throwIfAborted();
+    }
 
-            const chunks = [];
-            readStream.on('data', (chunk) => chunks.push(chunk));
-            readStream.on('end', async () => {
-              try {
-                metadataContent = JSON.parse(Buffer.concat(chunks).toString('utf-8'));
-                const projectExists = await checkProjectExists(metadataContent.project_id, { db });
-                zipfile.close();
-                resolve({
-                  success: true,
-                  metadata: metadataContent,
-                  projectExists
-                });
-              } catch (parseErr) {
-                reject(parseErr);
-              }
-            });
-          });
-        } else {
-          zipfile.readEntry();
+    // Standard exports only create tables and insert rows. Keep transaction control with the restore.
+    if (signal && !/^(CREATE TABLE IF NOT EXISTS|INSERT OR REPLACE INTO)\s/i.test(rawStmt)) {
+      throw new Error('Unexpected SQL statement in the sample project');
+    }
+
+    const tableName = rawStmt.match(/INSERT OR REPLACE INTO (\w+)/i)?.[1] || 'unknown';
+    try {
+      const stmt = preserveProjectRow && tableName === 'project'
+        ? convertProjectReplaceToUpsert(rawStmt)
+        : rawStmt;
+      await db.run(stmt + ';');
+    } catch (err) {
+      if (signal) throw err;
+      const rowId = rawStmt.match(/"id"\s*,.*?VALUES\s*\('([^']+)'/i)?.[1] || 'unknown';
+      console.error(`[RESTORE] Error in table "${tableName}", row id: "${rowId}"`);
+      console.error(`[RESTORE] SQL statement: ${rawStmt.substring(0, 200)}...`);
+      console.error('[RESTORE] Error:', err.message);
+    }
+
+    const percent = Math.floor((index + 1) / statements.length * 100);
+    if (percent !== lastPercent) {
+      onProgress?.({ phase: 'database', percent });
+      lastPercent = percent;
+    }
+  }
+}
+
+async function restoreCancellableBackup({ db, projectId, statements, staging, onProgress, signal }) {
+  const assetsSource = path.join(staging.directory, 'project_assets');
+  const assetsDestination = resolveProjectAssetPath(projectId);
+  const previousAssets = path.join(staging.directory, 'previous_assets');
+  let installedAssets = false;
+  let movedPreviousAssets = false;
+
+  try {
+    signal.throwIfAborted();
+    return await db.transaction(async (tx) => {
+      signal.throwIfAborted();
+      if (await checkProjectExists(projectId, { db: tx })) {
+        signal.throwIfAborted();
+        onProgress?.({ phase: 'commit' });
+        return { copiedAssets: 0, existed: true };
+      }
+
+      // Backups can contain references to rows inserted later in the same transaction.
+      await tx.run('PRAGMA defer_foreign_keys = ON;');
+      await restoreBackupStatements(statements, { db: tx, onProgress, signal });
+      signal.throwIfAborted();
+      if (!await checkProjectExists(projectId, { db: tx })) {
+        throw new Error('The sample project is missing from the archive');
+      }
+
+      onProgress?.({ phase: 'assets' });
+      let copiedAssets = 0;
+      if (fs.existsSync(assetsSource)) {
+        const entries = await fsPromises.readdir(assetsSource, { recursive: true, withFileTypes: true });
+        copiedAssets = entries.filter((entry) => entry.isFile()).length;
+        signal.throwIfAborted();
+        if (fs.existsSync(assetsDestination)) {
+          await fsPromises.rename(assetsDestination, previousAssets);
+          movedPreviousAssets = true;
+          signal.throwIfAborted();
         }
-      });
+        await fsPromises.rename(assetsSource, assetsDestination);
+        installedAssets = true;
+      }
 
-      zipfile.on('end', () => {
-        if (!metadataContent) {
-          reject(new Error('Invalid backup file: missing metadata.json'));
-        }
-      });
-
-      zipfile.on('error', reject);
+      onProgress?.({ phase: 'finish' });
+      await normalizeRestoredAssetRows(projectId, { db: tx, signal });
+      await setImmediate();
+      signal.throwIfAborted();
+      // Once commit starts, a cancel request can no longer roll it back.
+      onProgress?.({ phase: 'commit' });
+      return { copiedAssets, existed: false };
     });
-  });
+  } catch (error) {
+    try {
+      if (installedAssets) await fsPromises.rename(assetsDestination, assetsSource);
+      if (movedPreviousAssets) await fsPromises.rename(previousAssets, assetsDestination);
+    } catch (rollbackError) {
+      staging.keep = movedPreviousAssets;
+      throw new AggregateError([error, rollbackError], 'Could not roll back the sample project files');
+    }
+    throw error;
+  }
 }
 
 /**
  * Restore a project backup archive.
  * @memberof backend.services.backupService
  * @param {Object} options - Restore options.
+ * @param {AbortSignal} [options.signal] - Enables a transactional, cancellable sample restore.
  * @param {Object} db - Database handle.
  * @returns {Promise<Object>}
  */
 export async function restoreProjectBackup(options, { db }) {
-  const { filePath, strategy = 'merge', preserveProjectRow = false } = options || {};
+  const { filePath, strategy = 'merge', preserveProjectRow = false, onProgress, signal } = options || {};
   
   if (!filePath) {
     throw new Error('filePath is required');
@@ -925,10 +1030,16 @@ export async function restoreProjectBackup(options, { db }) {
     throw new Error('Backup file not found');
   }
 
-  const tmpBase = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'restore-'));
+  signal?.throwIfAborted();
+  // Stage sample files on the asset filesystem so publishing and rolling them back use atomic renames.
+  const stagingRoot = signal ? resolveAssetBasePath() : os.tmpdir();
+  if (signal) await ensureDir(stagingRoot);
+  const tmpBase = await fsPromises.mkdtemp(path.join(stagingRoot, signal ? '.restore-' : 'restore-'));
+  const staging = { directory: tmpBase, keep: false };
   
   try {
-    await extractZipToFolder(filePath, tmpBase);
+    onProgress?.({ phase: 'extract', percent: 0 });
+    await extractZipToFolder(filePath, tmpBase, onProgress, signal);
 
     const metadataPath = path.join(tmpBase, 'metadata.json');
     if (!fs.existsSync(metadataPath)) {
@@ -942,46 +1053,40 @@ export async function restoreProjectBackup(options, { db }) {
       throw new Error('Invalid backup: missing project_id in metadata');
     }
 
-    const projectExists = await checkProjectExists(project_id, { db });
-
     const sqlPath = path.join(tmpBase, 'data', 'backup.sql');
     if (!fs.existsSync(sqlPath)) {
       throw new Error('Invalid backup file: missing backup.sql');
     }
 
-    const sqlContent = await fsPromises.readFile(sqlPath, 'utf-8');
+    let sqlContent;
+    try {
+      sqlContent = await fsPromises.readFile(sqlPath, { encoding: 'utf-8', signal });
+    } catch (error) {
+      signal?.throwIfAborted();
+      throw error;
+    }
+    const statements = splitSqlStatements(sqlContent);
+    if (signal) {
+      if (typeof project_id !== 'string' || /[\\/]/.test(project_id) || project_id === '.' || project_id === '..') {
+        throw new Error('Invalid sample project identifier');
+      }
+      const result = await restoreCancellableBackup({ db, projectId: project_id, statements, staging, onProgress, signal });
+      return { success: true, project_id, metadata, strategy, ...result };
+    }
+
+    const projectExists = await checkProjectExists(project_id, { db });
     
     // Temporarily disable foreign key checks to handle restore order issues
     await db.run('PRAGMA foreign_keys = OFF;');
     
     try {
-      // Execute SQL statements
-      const statements = splitSqlStatements(sqlContent);
-
-      for (const rawStmt of statements) {
-        try {
-          const tableName = rawStmt.match(/INSERT OR REPLACE INTO (\w+)/i)?.[1] || 'unknown';
-          const stmt = preserveProjectRow && tableName === 'project'
-            ? convertProjectReplaceToUpsert(rawStmt)
-            : rawStmt;
-
-          await db.run(stmt + ';');
-        } catch (err) {
-          const tableName = rawStmt.match(/INSERT OR REPLACE INTO (\w+)/i)?.[1] || 'unknown';
-          const idMatch = rawStmt.match(/"id"\s*,.*?VALUES\s*\('([^']+)'/i);
-          const rowId = idMatch?.[1] || 'unknown';
-          
-          console.error(`[RESTORE] Error in table "${tableName}", row id: "${rowId}"`);
-          console.error(`[RESTORE] SQL statement: ${rawStmt.substring(0, 200)}...`);
-          console.error(`[RESTORE] Error:`, err.message);
-          // Continue with other statements even if one fails
-        }
-      }
+      await restoreBackupStatements(statements, { db, preserveProjectRow, onProgress });
     } finally {
       // Re-enable foreign key checks
       await db.run('PRAGMA foreign_keys = ON;');
     }
 
+    onProgress?.({ phase: 'assets' });
     const assetsSourceDir = path.join(tmpBase, 'project_assets');
     let copiedAssets = 0;
 
@@ -1005,9 +1110,8 @@ export async function restoreProjectBackup(options, { db }) {
       }).length;
     }
 
+    onProgress?.({ phase: 'finish' });
     await normalizeRestoredAssetRows(project_id, { db });
-
-    await removePathQuietly(tmpBase, { recursive: true });
 
     return {
       success: true,
@@ -1017,8 +1121,11 @@ export async function restoreProjectBackup(options, { db }) {
       existed: projectExists,
       strategy
     };
-  } catch (error) {
-    await removePathQuietly(tmpBase, { recursive: true });
-    throw error;
+  } finally {
+    if (signal && !staging.keep) {
+      await removePathRobust(tmpBase, { recursive: true });
+    } else if (!signal) {
+      await removePathQuietly(tmpBase, { recursive: true });
+    }
   }
 }

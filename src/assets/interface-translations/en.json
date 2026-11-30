@@ -385,6 +385,11 @@
                          },
                          {
                              "namespace":  "common",
+                             "key":  "retry",
+                             "value":  "Retry"
+                         },
+                         {
+                             "namespace":  "common",
                              "key":  "cancel",
                              "value":  "Cancel"
                          },
@@ -2578,6 +2583,61 @@
                                "namespace":  "onboarding",
                                "key":  "download-sample",
                                "value":  "Download a sample project"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "importing-sample",
+                               "value":  "Downloading and importing the sample project…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-download",
+                               "value":  "Downloading the sample project…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-check",
+                               "value":  "Checking the sample project…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-extract",
+                               "value":  "Extracting the sample project…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-database",
+                               "value":  "Importing project data…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-assets",
+                               "value":  "Copying project files…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-finish",
+                               "value":  "Finishing the import…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-progress-commit",
+                               "value":  "Saving the sample project…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-canceling",
+                               "value":  "Canceling and cleaning up…"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-cancel-failed",
+                               "value":  "Could not cancel the sample import"
+                           },
+                           {
+                               "namespace":  "onboarding",
+                               "key":  "sample-import-failed",
+                               "value":  "Could not import the sample project"
                            },
                            {
                                "namespace":  "onboarding",

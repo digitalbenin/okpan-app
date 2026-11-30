@@ -12,6 +12,8 @@
     onCreateProject,
     onImportProject,
     onJoinProject,
+    onDownloadSample,
+    sampleImporting = false,
     variant = "cards"
   } = $props();
 
@@ -55,10 +57,13 @@
     {
       key: "download",
       icon: IconDownload,
-      title: t("onboarding.download-sample", { fallback: "Download a sample project" }),
+      title: sampleImporting
+        ? t("onboarding.importing-sample", { fallback: "Downloading and importing the sample project…" })
+        : t("onboarding.download-sample", { fallback: "Download a sample project" }),
       description: t("onboarding.download-sample-desc", { fallback: "Explore Okpan with a ready-made example project, preloaded with data." }),
-      onClick: null,
-      interactive: false
+      onClick: onDownloadSample,
+      interactive: Boolean(onDownloadSample),
+      disabled: sampleImporting
     }
   ];
   });
@@ -66,13 +71,14 @@
 
 {#if variant === "cards"}
   <div class="row g-3">
-    {#each actions as action}
+    {#each actions as action (action.key)}
       {@const Icon = action.icon}
       <div class="col-12 col-lg">
         {#if action.interactive}
           <button
             class="w-100 text-start p-3 d-flex flex-column bg-white border border-gray-500 rounded-4 h-100 gap-2"
             onclick={action.onClick}
+            disabled={action.disabled}
           >
             <div class="bg-gray-200 text-secondary rounded rounded-4 p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 64px; height: 64px;">
               <Icon size={32} stroke={2} />
@@ -95,12 +101,13 @@
 {:else}
   <!-- List variant: sidebar style  -->
   <div class="d-flex flex-column gap-2">
-    {#each actions as action}
+    {#each actions as action (action.key)}
       {@const Icon = action.icon}
       {#if action.interactive}
         <button
           class="d-flex gap-2 align-items-center p-1 text-start bg-transparent border-0 rounded-4 w-100 text-body"
           onclick={action.onClick}
+          disabled={action.disabled}
         >
           <div class="bg-gray-200 text-secondary rounded-4 p-1 d-flex align-items-center justify-content-center flex-shrink-0">
             <Icon size={32} stroke={2} />

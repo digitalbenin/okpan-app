@@ -57,7 +57,7 @@ import { handlePing, handleFileDialog, handleStructuredDataImport, handleSetCurr
 import { handleImportAssets } from './handlers/assetHandlers.js';
 import { handleSuggestTemplateReuse } from './handlers/templateMatchingHandler.js';
 import { handleListLanguages } from './handlers/languagesHandlers.js';
-import { handleCreateBackup, handleSelectBackupFile, handleCheckBackupFile, handleRestoreBackup } from './handlers/backupHandler.js';
+import { handleCreateBackup, handleSelectBackupFile, handleCheckBackupFile, handleRestoreBackup, handleImportSampleProject, handleCancelSampleImport } from './handlers/backupHandler.js';
 import { handleSetProjectPassword, handleJoinP2P, handleSuspendP2P, handleReconnectP2P } from './handlers/projectHandlers.js';
 import {
   handleCreateSnapshot,
@@ -337,6 +337,8 @@ function registerExportIpcHandlers() {
   ipcMain.handle('backup-select-file', handleSelectBackupFile);
   ipcMain.handle('backup-check-file', withDatabaseContext(handleCheckBackupFile));
   ipcMain.handle('backup-restore', withDatabaseContext(handleRestoreBackup));
+  ipcMain.handle('backup-import-sample', withDatabaseContext(handleImportSampleProject));
+  ipcMain.handle('backup-cancel-sample-import', handleCancelSampleImport);
 }
 
 function registerAnalysisIpcHandlers() {
