@@ -217,7 +217,7 @@
         {#if search && search.trim()}
           {t("common.no-search-results", { fallback: "No results found" })}
         {:else}
-          {t("common.no-research-fields-found", { fallback: "No research fields found" })}
+          {t("common.no-research-fields-found", { fallback: "No custom fields yet" })}
         {/if}
       </div>
     {/if}

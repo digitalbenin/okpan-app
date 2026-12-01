@@ -49,8 +49,8 @@
   ]);
 
   const sortOptions = $derived([
-    { value: "updated_at", label: t("common.sort-by-date") },
-    { value: "created_at", label: t("common.sort-by-created") },
+    { value: "updated_at", label: t("common.sort-by-last-updated", { fallback: "Last updated" }) },
+    { value: "created_at", label: t("common.sort-by-created", { fallback: "Date added" }) },
     { value: "name", label: t("common.sort-by-name") },
   ]);
 

@@ -68,7 +68,7 @@
   iconBgClass="bg-orange-100"
   iconColorClass="text-orange-400"
   title={t("project.connection-types", { fallback: "Connection types" })}
-  description={t("project.connection-types-description", { fallback: "The types of relationships you can define between the objects in your collection." })}
+  description={t("project.connection-types-description", { fallback: "Knowledge you link to your objects, such as Indigenous designations, places, or people." })}
 />
 
 <BaseSearchBar bind:search placeholder={t("common.search")}>

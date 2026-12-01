@@ -1026,7 +1026,7 @@
                          {
                              "namespace":  "project",
                              "key":  "connection-types-description",
-                             "value":  "The types of relationships you can define between the objects in your collection."
+                             "value":  "Knowledge you link to your objects, such as Indigenous designations, places, or people."
                          },
                          {
                              "namespace":  "objects",
@@ -1326,7 +1326,7 @@
                          {
                              "namespace":  "objects",
                              "key":  "research_fields.no_fields",
-                             "value":  "No research fields found"
+                             "value":  "No custom fields yet"
                          },
                          {
                              "namespace":  "objects",
@@ -2967,7 +2967,7 @@
                          {
                              "namespace":  "export-website",
                              "key":  "include-fields",
-                             "value":  "Connections, research fields and institutional data"
+                             "value":  "Connections, custom fields and institutional data"
                          },
                          {
                              "namespace":  "export-website",
@@ -4315,7 +4315,7 @@
                          {
                              "namespace":  "common",
                              "key":  "no-research-fields-found",
-                             "value":  "No research fields found."
+                             "value":  "No custom fields yet"
                          },
                          {
                              "namespace":  "common",
@@ -4589,8 +4589,13 @@
                          },
                          {
                              "namespace":  "common",
+                             "key":  "sort-by-last-updated",
+                             "value":  "Last updated"
+                         },
+                         {
+                             "namespace":  "common",
                              "key":  "sort-by-created",
-                             "value":  "Sort by created"
+                             "value":  "Date added"
                          },
                          {
                              "namespace":  "common",

@@ -180,7 +180,7 @@
     {#if allResearchFields.length === 0}
         <div class="text-muted small">
             {t("objects.research_fields.no_fields", {
-                fallback: "No research fields defined for this project",
+                fallback: "No custom fields yet",
             })}
         </div>
     {:else}
