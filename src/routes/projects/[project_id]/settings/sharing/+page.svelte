@@ -268,7 +268,7 @@
             {/if}
           {:else}
             <p class="text-muted mb-0" style="max-width: 42rem;">
-              {t("share-project.private-message", { fallback: "This project is private. Enable sharing to generate a project link and optionally protect it with a password." })}
+              {t("share-project.private-message", { fallback: "This project is private. Enable sharing to generate a Project ID and optionally protect it with a password." })}
             </p>
           {/if}
         </div>

@@ -3327,14 +3327,29 @@
                              "value":  "Multi user project"
                          },
                          {
+                             "namespace":  "project",
+                             "key":  "get-sharing-id",
+                             "value":  "Get Project ID"
+                         },
+                         {
+                             "namespace":  "project",
+                             "key":  "sharing-id",
+                             "value":  "Project ID"
+                         },
+                         {
+                             "namespace":  "project",
+                             "key":  "sharing-id-description",
+                             "value":  "Share this ID with others so they can join your project sync session:"
+                         },
+                         {
                              "namespace":  "share-project",
                              "key":  "project-link",
-                             "value":  "Project link"
+                             "value":  "Project ID"
                          },
                          {
                              "namespace":  "share-project",
                              "key":  "copy-to-clipboard",
-                             "value":  "Copy to clipboard"
+                             "value":  "Copy Project ID"
                          },
                          {
                              "namespace":  "share-project",
@@ -3344,7 +3359,7 @@
                          {
                              "namespace":  "share-project",
                              "key":  "join-instruction",
-                             "value":  "To join a project, go to the new project page, select Import from URL, and paste the link."
+                             "value":  "To join, go to the start screen, click Join a project, and paste the Project ID."
                          },
                          {
                              "namespace":  "share-project",
@@ -3389,7 +3404,7 @@
                          {
                              "namespace":  "share-project",
                              "key":  "private-message",
-                             "value":  "This project is private. Enable sharing to generate a project link and optionally protect it with a password."
+                             "value":  "This project is private. Enable sharing to generate a Project ID and optionally protect it with a password."
                          },
                          {
                              "namespace":  "share-project",

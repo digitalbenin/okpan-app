@@ -53,7 +53,7 @@
       },
     },
     {
-      label: t("project.get-sharing-id", { fallback: "Get project sharing ID" }),
+      label: t("project.get-sharing-id", { fallback: "Get Project ID" }),
       icon: IconShare,
       onClick: () => {
         showSharingModal = true;
@@ -183,7 +183,7 @@
 {#if showSharingModal}
   <BaseAlertDialog bind:open={showSharingModal}>
     {#snippet title()}
-      {t("project.sharing-id", { fallback: "Project Sharing ID" })}
+      {t("project.sharing-id", { fallback: "Project ID" })}
     {/snippet}
     {#snippet description()}
       <p>

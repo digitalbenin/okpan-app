@@ -1390,14 +1390,29 @@
                              "value":  "Progetto multi-utente"
                          },
                          {
+                             "namespace":  "project",
+                             "key":  "get-sharing-id",
+                             "value":  "Ottieni ID del progetto"
+                         },
+                         {
+                             "namespace":  "project",
+                             "key":  "sharing-id",
+                             "value":  "ID del progetto"
+                         },
+                         {
+                             "namespace":  "project",
+                             "key":  "sharing-id-description",
+                             "value":  "Condividi questo ID per consentire ad altre persone di unirsi alla sessione di sincronizzazione del progetto:"
+                         },
+                         {
                              "namespace":  "share-project",
                              "key":  "project-link",
-                             "value":  "Link del progetto"
+                             "value":  "ID del progetto"
                          },
                          {
                              "namespace":  "share-project",
                              "key":  "copy-to-clipboard",
-                             "value":  "Copia negli appunti"
+                             "value":  "Copia ID del progetto"
                          },
                          {
                              "namespace":  "share-project",
@@ -1407,7 +1422,7 @@
                          {
                              "namespace":  "share-project",
                              "key":  "join-instruction",
-                             "value":  "Per partecipare a un progetto, vai alla pagina nuovo progetto, seleziona Importa da URL e incolla il link."
+                             "value":  "Per partecipare, vai alla schermata iniziale, seleziona Unisciti a un progetto e incolla l’ID del progetto."
                          },
                          {
                              "namespace":  "share-project",
@@ -1452,7 +1467,7 @@
                          {
                              "namespace":  "share-project",
                              "key":  "private-message",
-                             "value":  "Questo progetto \u00e8 privato. Abilita la condivisione per generare un link del progetto e proteggerlo opzionalmente con una password."
+                             "value":  "Questo progetto \u00e8 privato. Abilita la condivisione per generare un ID del progetto e proteggerlo opzionalmente con una password."
                          },
                          {
                              "namespace":  "share-project",
