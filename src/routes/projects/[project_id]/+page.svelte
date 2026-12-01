@@ -27,7 +27,7 @@
       institutions: t("common.institutions", { fallback: "Institutions" }),
       connections: t("common.connections"),
       objectsPercentage: t("common.objects-percentage", { fallback: "marked as complete" }),
-      assetsPercentage: t("common.assets-percentage", { fallback: "assets linked to objects" }),
+      assetsPercentage: t("common.assets-percentage", { fallback: "of media files linked to objects" }),
       assetsAllLinked: t("overview.assets-all-linked", { fallback: "All linked to objects" }),
     };
   });

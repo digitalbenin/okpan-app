@@ -48,7 +48,7 @@
         <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
         {t("import-assets.importing", { fallback: "Importing..." })}
       {:else}
-        {t("import-assets.import-assets-btn", { fallback: "Import assets", count: assetCount })}
+        {t("import-assets.import-assets-btn", { fallback: "Import {{count}} media file | Import {{count}} media files", count: assetCount })}
       {/if}
     </button>
   {/if}

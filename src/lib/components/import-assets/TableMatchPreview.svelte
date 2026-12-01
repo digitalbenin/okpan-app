@@ -20,7 +20,7 @@
 <div class="border rounded-3 overflow-hidden" style="border-color: #e0e0dc;">
   <div class="d-flex border-bottom px-3 py-2 fw-semibold text-body-secondary" style="font-size: 14px; border-color: #d5d6d0;">
     <span style="width: 93px; flex-shrink: 0;">{t("import-assets.table-image", { fallback: "Image" })}</span>
-    <span style="width: 351px; flex-shrink: 0;">{t("import-assets.table-asset-name", { fallback: "Asset name" })}</span>
+    <span style="width: 351px; flex-shrink: 0;">{t("import-assets.table-asset-name", { fallback: "Media file name" })}</span>
     <span class="flex-fill">{t("import-assets.table-linked-object", { fallback: "Linked object" })}</span>
   </div>
   {#each rows as row}

@@ -3,6 +3,36 @@
     "name":  "italiano",
     "translations":  [
                          {
+                             "namespace":  "project",
+                             "key":  "sync-media-files",
+                             "value":  "File multimediali del progetto"
+                         },
+                         {
+                             "namespace":  "project",
+                             "key":  "sync-missing-media-files",
+                             "value":  "File multimediali mancanti"
+                         },
+                         {
+                             "namespace":  "project",
+                             "key":  "welcome-import-description",
+                             "value":  "Importa in blocco i record degli oggetti da file CSV, TSV, Excel (XLSX), JSON o XML per popolare rapidamente il progetto."
+                         },
+                         {
+                             "namespace":  "import-assets",
+                             "key":  "upload-assets",
+                             "value":  "Aggiungi i file multimediali"
+                         },
+                         {
+                             "namespace":  "import-assets",
+                             "key":  "match-assets",
+                             "value":  "Abbina i file multimediali"
+                         },
+                         {
+                             "namespace":  "common",
+                             "key":  "media-file-count",
+                             "value":  "{{count}} file multimediale | {{count}} file multimediali"
+                         },
+                         {
                              "namespace":  "common",
                              "key":  "title",
                              "value":  "Strumento di connessione dati"
@@ -460,7 +490,7 @@
                          {
                              "namespace":  "common",
                              "key":  "assets-percentage",
-                             "value":  "delle risorse collegate agli oggetti"
+                             "value":  "dei file multimediali collegati agli oggetti"
                          },
                          {
                              "namespace":  "common",
@@ -470,7 +500,7 @@
                          {
                              "namespace":  "common",
                              "key":  "media-files",
-                             "value":  "File media"
+                             "value":  "File multimediali"
                          },
                          {
                              "namespace":  "overview",
@@ -530,7 +560,7 @@
                          {
                              "namespace":  "common",
                              "key":  "select-institution-desc",
-                             "value":  "Seleziona l'istituzione a cui appartiene la risorsa."
+                             "value":  "Seleziona l'istituzione a cui appartiene il file multimediale."
                          },
                          {
                              "namespace":  "common",
@@ -580,12 +610,12 @@
                          {
                              "namespace":  "common",
                              "key":  "link-assets",
-                             "value":  "Collega le risorse agli oggetti"
+                             "value":  "Collega i file multimediali agli oggetti"
                          },
                          {
                              "namespace":  "common",
                              "key":  "link-assets-desc",
-                             "value":  "In questo passaggio puoi collegare le risorse agli oggetti della collezione. Il collegamento automatico prova ad associare il nome file con il campo principale degli oggetti importati."
+                             "value":  "Collega i file multimediali agli oggetti della collezione associando i nomi dei file agli identificatori degli oggetti."
                          },
                           {
                               "namespace":  "settings",
@@ -625,7 +655,7 @@
                            {
                                "namespace":  "onboarding",
                                "key":  "import-project-desc",
-                               "value":  "Riapri un file di progetto Okpan esportato da questo o un altro dispositivo."
+                               "value":  "Riapri un file di progetto Ọkpan esportato da questo o un altro dispositivo."
                            },
                            {
                                "namespace":  "onboarding",
@@ -690,7 +720,7 @@
                            {
                                "namespace":  "onboarding",
                                "key":  "download-sample-desc",
-                               "value":  "Esplora Okpan con un progetto di esempio pronto all'uso, pre-caricato con dati."
+                               "value":  "Esplora Ọkpan con un progetto di esempio pronto all'uso, pre-caricato con dati."
                            },
                            {
                                "namespace":  "onboarding",
@@ -710,7 +740,7 @@
                            {
                                "namespace":  "onboarding",
                                "key":  "tutorials-desc",
-                               "value":  "Guide passo passo per ottenere il massimo da Okpan. Si aprono nel browser."
+                               "value":  "Guide passo passo per ottenere il massimo da Ọkpan. Si aprono nel browser."
                            },
                            {
                                "namespace":  "onboarding",
@@ -835,7 +865,7 @@
                          {
                              "namespace":  "export",
                              "key":  "about-description",
-                             "value":  "Esporta i dati del tuo progetto come file da utilizzare al di fuori di Okpan \u2014 per analisi, condivisione o archiviazione. Puoi scegliere il formato e filtrare esattamente quali oggetti includere prima di esportare."
+                             "value":  "Esporta i dati del tuo progetto come file da utilizzare al di fuori di Ọkpan \u2014 per analisi, condivisione o archiviazione. Puoi scegliere il formato e filtrare esattamente quali oggetti includere prima di esportare."
                          },
                          {
                              "namespace":  "export",
@@ -1035,7 +1065,7 @@
                          {
                              "namespace":  "export-website",
                              "key":  "help-desc-p2",
-                             "value":  "Una volta esportati i file, segui il nostro tutorial passo passo sul sito web di Okpan per completare la pubblicazione."
+                             "value":  "Una volta esportati i file, segui il nostro tutorial passo passo sul sito web di Ọkpan per completare la pubblicazione."
                          },
                          {
                              "namespace":  "export-website",
@@ -1226,7 +1256,7 @@
                          {
                              "namespace":  "research-fields",
                              "key":  "help-example",
-                             "value":  "Okpan include gi\u00e0 un campo di mappatura \"Stato di visualizzazione\" per tracciare se un oggetto \u00e8 in esposizione o in deposito. Ma il tuo progetto necessita anche di registrare la data in cui l'oggetto \u00e8 stato esposto per la prima volta. Aggiungi un campo personalizzato \"Data di esposizione\"."
+                             "value":  "Ọkpan include gi\u00e0 un campo di mappatura \"Stato di visualizzazione\" per tracciare se un oggetto \u00e8 in esposizione o in deposito. Ma il tuo progetto necessita anche di registrare la data in cui l'oggetto \u00e8 stato esposto per la prima volta. Aggiungi un campo personalizzato \"Data di esposizione\"."
                          },
 
                          {
@@ -1242,7 +1272,7 @@
                          {
                              "namespace":  "default-fields",
                              "key":  "help-desc-p1",
-                             "value":  "La mappatura dei campi è il passaggio in cui dici a Okpan quale campo del tuo file importato corrisponde a quale campo del tuo progetto, in modo che i dati finiscano nel posto giusto e possano essere cercati tra le istituzioni."
+                             "value":  "La mappatura dei campi è il passaggio in cui dici a Ọkpan quale campo del tuo file importato corrisponde a quale campo del tuo progetto, in modo che i dati finiscano nel posto giusto e possano essere cercati tra le istituzioni."
                          },
                          {
                              "namespace":  "default-fields",
@@ -1252,7 +1282,7 @@
                          {
                              "namespace":  "default-fields",
                              "key":  "help-example",
-                             "value":  "Okpan ha un campo \"Stato di visualizzazione\". Un'istituzione lo esporta come \"In esposizione\", un'altra lo chiama \"Stato\". Nel processo di mappatura colleghi entrambi a \"Stato di visualizzazione\" — da quel momento in poi, tutti gli oggetti condividono lo stesso campo indipendentemente da come ogni fonte lo ha etichettato."
+                             "value":  "Ọkpan ha un campo \"Stato di visualizzazione\". Un'istituzione lo esporta come \"In esposizione\", un'altra lo chiama \"Stato\". Nel processo di mappatura colleghi entrambi a \"Stato di visualizzazione\" — da quel momento in poi, tutti gli oggetti condividono lo stesso campo indipendentemente da come ogni fonte lo ha etichettato."
                          },
 
                          {
@@ -1538,7 +1568,7 @@
                          {
                              "namespace":  "export-project",
                              "key":  "help-desc",
-                             "value":  "Per riaprirlo, vai alla schermata principale di Okpan e seleziona Importa un progetto."
+                             "value":  "Per riaprirlo, vai alla schermata principale di Ọkpan e seleziona Importa un progetto."
                          },
                          {
                              "namespace":  "import",
@@ -1553,7 +1583,7 @@
                          {
                              "namespace":  "import",
                              "key":  "upload-description",
-                             "value":  "Seleziona il file che contiene l'elenco degli oggetti che vuoi importare. Okpan lo leggera e ti guidera nel resto del processo."
+                             "value":  "Seleziona il file che contiene l'elenco degli oggetti che vuoi importare. Ọkpan lo leggera e ti guidera nel resto del processo."
                          },
                          {
                              "namespace":  "import",
@@ -1583,7 +1613,7 @@
                          {
                              "namespace":  "import",
                              "key":  "supported-formats-description-p1",
-                             "value":  "Okpan accetta file CSV, JSON e XML. CSV e il formato piu comune \u2014 la maggior parte dei database museali e degli strumenti di fogli di calcolo possono esportare in questo formato. JSON e XML sono formati piu strutturati, spesso usati da API per sviluppatori o esportazioni personalizzate di database."
+                             "value":  "Ọkpan accetta file CSV, TSV, Excel (XLSX), JSON e XML. CSV e il formato piu comune \u2014 la maggior parte dei database museali e degli strumenti di fogli di calcolo possono esportare in questo formato. JSON e XML sono formati piu strutturati, spesso usati da API per sviluppatori o esportazioni personalizzate di database."
                          },
                          {
                              "namespace":  "import",
@@ -1598,12 +1628,12 @@
                          {
                              "namespace":  "import",
                              "key":  "how-to-fill-desc-p1",
-                             "value":  "Collega le colonne del tuo file ai campi di Okpan. Il tuo file potrebbe chiamare le cose in modo diverso \u2014 \"Mezzo\" invece di \"Materiale\", per esempio."
+                             "value":  "Collega le colonne del tuo file ai campi di Ọkpan. Il tuo file potrebbe chiamare le cose in modo diverso \u2014 \"Mezzo\" invece di \"Materiale\", per esempio."
                          },
                          {
                              "namespace":  "import",
                              "key":  "how-to-fill-desc-p2",
-                             "value":  "Okpan suggerisce le corrispondenze automaticamente, ma controllale sempre. Le colonne che non ti servono possono non essere importate."
+                             "value":  "Ọkpan suggerisce le corrispondenze automaticamente, ma controllale sempre. Le colonne che non ti servono possono non essere importate."
                          },
                          {
                              "namespace":  "import",
@@ -1628,7 +1658,7 @@
                          {
                              "namespace":  "import",
                              "key":  "identifier-help-desc-p2",
-                             "value":  "Okpan lo usa per distinguere gli oggetti e per aggiornare in sicurezza i record esistenti se re-importi lo stesso file in futuro."
+                             "value":  "Ọkpan lo usa per distinguere gli oggetti e per aggiornare in sicurezza i record esistenti se re-importi lo stesso file in futuro."
                          },
                          {
                              "namespace":  "import",
@@ -1763,7 +1793,7 @@
                          {
                              "namespace":  "import",
                              "key":  "match-fields-description",
-                             "value":  "Il tuo file ha colonne con nomi propri. Indica a Okpan quale colonna corrisponde a quale campo in modo che i dati finiscano nel posto giusto. Okpan ha gia suggerito delle corrispondenze \u2014 rivedile e correggile se necessario."
+                             "value":  "Il tuo file ha colonne con nomi propri. Indica a Ọkpan quale colonna corrisponde a quale campo in modo che i dati finiscano nel posto giusto. Ọkpan ha gia suggerito delle corrispondenze \u2014 rivedile e correggile se necessario."
                          },
                          {
                              "namespace":  "import",
@@ -1773,7 +1803,7 @@
                          {
                              "namespace":  "import",
                              "key":  "change-linked-asset",
-                             "value":  "Cambia la risorsa collegata per"
+                             "value":  "Cambia il file multimediale collegato per"
                          },
                          {
                              "namespace":  "import",
@@ -1903,7 +1933,7 @@
                          {
                              "namespace":  "import",
                              "key":  "match-start",
-                             "value":  "Associa le tue colonne ai campi Okpan"
+                             "value":  "Associa le tue colonne ai campi Ọkpan"
                          },
                          {
                              "namespace":  "import",
@@ -2023,7 +2053,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "click-start-matching",
-                             "value":  "Seleziona i campi opzionali e fai clic su 'Avvia associazione' per trovare oggetti corrispondenti alle tue risorse."
+                             "value":  "Seleziona i campi opzionali e fai clic su 'Avvia associazione' per trovare oggetti corrispondenti ai tuoi file multimediali."
                          },
                          {
                              "namespace":  "import-assets",
@@ -2033,7 +2063,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "search-fields-hint",
-                             "value":  "Lascia vuoto per cercare solo nei campi principali."
+                             "value":  "Lascia vuoto per cercare solo nell\u2019identificatore dell\u2019oggetto."
                          },
                          {
                              "namespace":  "import-assets",
@@ -2053,7 +2083,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "select-institution-desc",
-                             "value":  "Seleziona l\u2019istituzione a cui appartengono gli asset."
+                             "value":  "Seleziona l\u2019istituzione a cui appartengono i file multimediali."
                          },
                          {
                              "namespace":  "import-assets",
@@ -2063,7 +2093,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "institution-help-desc-p1",
-                             "value":  "Scegli l\u2019istituzione che possiede o gestisce gli asset che stai per importare. Questo aiuta Okpan a organizzare i tuoi file multimediali e a collegarli agli oggetti giusti in seguito."
+                             "value":  "Scegli l\u2019istituzione che possiede o gestisce i file multimediali che stai per importare. Questo aiuta Ọkpan a organizzare i tuoi file multimediali e a collegarli agli oggetti giusti in seguito."
                          },
                          {
                              "namespace":  "import-assets",
@@ -2113,7 +2143,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "upload-help-desc",
-                             "value":  "Seleziona i file immagine che vuoi importare dal tuo computer. Puoi selezionare pi\u00f9 file contemporaneamente. Invece di caricare le immagini una per una su ogni pagina oggetto, questo processo permette a Okpan di abbinarle e collegarle automaticamente in base ai nomi dei file."
+                             "value":  "Seleziona i file immagine che vuoi importare dal tuo computer. Puoi selezionare pi\u00f9 file contemporaneamente. Invece di caricare le immagini una per una su ogni pagina oggetto, questo processo permette a Ọkpan di abbinarle e collegarle automaticamente in base ai nomi dei file."
                          },
                          {
                              "namespace":  "import-assets",
@@ -2128,12 +2158,12 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "match-title",
-                             "value":  "Collega gli asset agli oggetti"
+                             "value":  "Collega i file multimediali agli oggetti"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "match-description",
-                             "value":  "In questo passaggio puoi collegare gli asset agli oggetti della tua collezione. Il collegamento automatico cerca di abbinare il nome file degli asset con il campo primario degli oggetti che hai importato."
+                             "value":  "Collega i file multimediali agli oggetti della collezione associando i nomi dei file agli identificatori degli oggetti."
                          },
                          {
                              "namespace":  "import-assets",
@@ -2143,22 +2173,22 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "match-help-desc-p1",
-                             "value":  "Okpan cerca di abbinare ogni asset a un oggetto confrontando il nome file con l\u2019identificatore dell\u2019oggetto e con eventuali campi di ricerca aggiuntivi che selezioni."
+                             "value":  "Ọkpan cerca di abbinare ogni file multimediale a un oggetto confrontando il nome file con l\u2019identificatore dell\u2019oggetto e con eventuali campi di ricerca aggiuntivi che selezioni."
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "match-help-desc-p2",
-                             "value":  "Se un abbinamento non \u00e8 corretto, clicca il pulsante modifica per cambiarlo manualmente. Gli asset che non corrispondono a nessun oggetto possono essere collegati in seguito dalla pagina dell\u2019oggetto."
+                             "value":  "Se un abbinamento non \u00e8 corretto, clicca il pulsante modifica per cambiarlo manualmente. I file multimediali che non corrispondono a nessun oggetto possono essere collegati in seguito dalla pagina dell\u2019oggetto."
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "assets-linked",
-                             "value":  "asset collegati"
+                             "value":  "file multimediali collegati"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "edit-link-title",
-                             "value":  "Modifica asset collegato"
+                             "value":  "Modifica il file multimediale collegato"
                          },
                          {
                              "namespace":  "import-assets",
@@ -2223,12 +2253,12 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "assets-will-be-imported-stat",
-                             "value":  "Gli asset saranno importati"
+                             "value":  "I file multimediali saranno importati"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "assets-will-be-linked-stat",
-                             "value":  "Gli asset saranno collegati agli oggetti"
+                             "value":  "I file multimediali saranno collegati agli oggetti"
                          },
                          {
                              "namespace":  "import-assets",
@@ -2238,7 +2268,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "table-asset-name",
-                             "value":  "Nome asset"
+                             "value":  "Nome del file multimediale"
                          },
                          {
                              "namespace":  "import-assets",
@@ -2253,7 +2283,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "import-assets-btn",
-                             "value":  "Importa {{count}} asset | Importa {{count}} asset"
+                             "value":  "Importa {{count}} file multimediale | Importa {{count}} file multimediali"
                          },
                          {
                              "namespace":  "import-assets",
@@ -2283,7 +2313,7 @@
                          {
                              "namespace":  "website-settings",
                              "key":  "help-desc-p2",
-                             "value":  "Le modifiche fatte qui si riflettono nel sito web esportato, non nell\u2019applicazione Okpan stessa."
+                             "value":  "Le modifiche fatte qui si riflettono nel sito web esportato, non nell\u2019applicazione Ọkpan stessa."
                          },
                          {
                              "namespace":  "website-settings",
@@ -2438,7 +2468,7 @@
                          {
                              "namespace":  "common",
                              "key":  "assets",
-                             "value":  "Risorse"
+                             "value":  "File multimediali"
                          },
                          {
                              "namespace":  "common",
@@ -4348,7 +4378,7 @@
                          {
                              "namespace":  "settings",
                              "key":  "backup_counts",
-                             "value":  "Oggetti: {{objects}} | Asset: {{assets}}"
+                             "value":  "Oggetti: {{objects}} | File multimediali: {{assets}}"
                          },
                          {
                              "namespace":  "settings",

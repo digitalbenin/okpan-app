@@ -72,7 +72,7 @@
           </h3>
           <p class="fs-7 mb-0">
             {t("project.welcome-import-description", {
-              fallback: "Start batch importing data about your research objects from CSV, JSON or XML files.",
+              fallback: "Batch-load object records from CSV, TSV, Excel (XLSX), JSON, or XML files to populate your project quickly.",
             })}
           </p>
         </div>

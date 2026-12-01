@@ -30,7 +30,7 @@
         </h3>
         <p class="mb-0 text-body-secondary">
           {t("import-assets.select-institution-desc", {
-            fallback: "Please select an institution which the asset belongs to.",
+            fallback: "Select the institution the media files belong to.",
           })}
         </p>
       </div>
@@ -65,7 +65,7 @@
           <div class="text-body-secondary fs-7">
             <p class="mb-2">
               {t("import-assets.institution-help-desc-p1", {
-                fallback: "Choose the institution that owns or manages the assets you are about to import. This helps Okpan organise your media files and link them to the right objects later.",
+                fallback: "Choose the institution that owns or manages the media files you are about to import. This helps Ọkpan organise your media files and link them to the right objects later.",
               })}
             </p>
             <p class="mb-0">

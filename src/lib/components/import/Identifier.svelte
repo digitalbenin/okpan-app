@@ -50,7 +50,7 @@
             </p>
             <p class="mb-0">
               {t("import.identifier-help-desc-p2", {
-                fallback: "Okpan uses this to tell objects apart and to update existing records safely if you re-import the same file in the future.",
+                fallback: "Ọkpan uses this to tell objects apart and to update existing records safely if you re-import the same file in the future.",
               })}
             </p>
           </div>

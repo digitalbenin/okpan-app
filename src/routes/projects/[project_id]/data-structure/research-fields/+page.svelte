@@ -239,7 +239,7 @@
         </div>
         <p class="mb-2 text-body-secondary text-uppercase" style="font-size: 12px; letter-spacing: 0.24px;">{t("research-fields.example-label", { fallback: "Example" })}</p>
         <div class="bg-gray-200 rounded-3 p-3">
-          <p class="mb-0 text-body-secondary" style="font-size: 14px;">{t("research-fields.help-example", { fallback: "Okpan already includes a \"Display status\" mapping field to track whether an object is on display or in storage. But your project also needs to record the date the object was first displayed. You add a custom field \"Date on display\"." })}</p>
+          <p class="mb-0 text-body-secondary" style="font-size: 14px;">{t("research-fields.help-example", { fallback: "Ọkpan already includes a \"Display status\" mapping field to track whether an object is on display or in storage. But your project also needs to record the date the object was first displayed. You add a custom field \"Date on display\"." })}</p>
         </div>
       </div>
     </div>

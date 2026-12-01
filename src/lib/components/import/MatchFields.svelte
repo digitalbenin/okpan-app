@@ -15,13 +15,13 @@
       <div>
         <h3 class="mb-1">
           {t("import.match-start", {
-            fallback: "Match your columns to Okpan fields",
+            fallback: "Match your columns to Ọkpan fields",
           })}
         </h3>
         <p class="mb-0 text-body-secondary">
           {t("import.match-fields-description", {
             fallback:
-              "Your file has columns with its own names. Tell Okpan which column corresponds to which field so the data ends up in the right place. Okpan has already suggested matches \u2014 review and correct them if needed.",
+              "Your file has columns with its own names. Tell Ọkpan which column corresponds to which field so the data ends up in the right place. Ọkpan has already suggested matches \u2014 review and correct them if needed.",
           })}
         </p>
       </div>
@@ -48,12 +48,12 @@
             <p class="mb-2">
               {t("import.how-to-fill-desc-p1", {
                 fallback:
-                  'Connect the columns in your file to the fields in Okpan. Your file may call things differently — "Medium" instead of "Material", for example.',
+                  'Connect the columns in your file to the fields in Ọkpan. Your file may call things differently — "Medium" instead of "Material", for example.',
               })}
             </p>
             <p class="mb-0">
               {t("import.how-to-fill-desc-p2", {
-                fallback: "Okpan suggests matches automatically, but always review them. Columns you don't need can be not imported.",
+                fallback: "Ọkpan suggests matches automatically, but always review them. Columns you don't need can be not imported.",
               })}
             </p>
           </div>

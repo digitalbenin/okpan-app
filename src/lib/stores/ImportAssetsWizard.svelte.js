@@ -7,8 +7,8 @@ const IMPORT_WIZARD_KEY = 'importAssetsWizard';
 export function createImportAssetsWizardContext(params) {
     let steps = $state([
         { id: 1, t: 'select-institution', fallback: 'Select Institution' },
-        { id: 2, t: 'upload-assets', fallback: 'Add your asset files' },
-        { id: 3, t: 'match-assets', fallback: 'Match your assets' },
+        { id: 2, t: 'import-assets.upload-assets', fallback: 'Add your media files' },
+        { id: 3, t: 'import-assets.match-assets', fallback: 'Match your media files' },
         { id: 4, t: 'review-save', fallback: 'Review and Save' }
     ]);
     let currentStep = $state(1);

@@ -51,7 +51,7 @@
     <div>
       {t("common.delete", { fallback: "Delete" })}
       {" "}
-      {t("common.assets", { fallback: "Assets" })}
+      {t("common.assets", { fallback: "Media files" })}
     </div>
   {/snippet}
 
@@ -59,8 +59,7 @@
     <div>
       <p>
         {t("common.you-are-about-to-delete", { fallback: "You are about to delete" })}
-        <strong> {selectedIds?.length || 0} </strong>
-        {t("common.assets", { fallback: "assets" })}.
+        <strong>{t("common.media-file-count", { fallback: "{{count}} media file | {{count}} media files", count: selectedIds?.length ?? 0 })}</strong>.
       </p>
       <p class="text-danger">
         {t("common.operation-irreversible", { fallback: "This operation is irreversible." })}

@@ -147,7 +147,7 @@
           <div class="text-body-secondary fs-7">
             <p class="mb-0">
               {t("import-assets.upload-help-desc", {
-                fallback: "Select the image files you want to import from your computer. You can select multiple files at once. Instead of uploading images one by one on each object page, this process lets Okpan match and link them automatically based on their filenames.",
+                fallback: "Select the image files you want to import from your computer. You can select multiple files at once. Instead of uploading images one by one on each object page, this process lets Ọkpan match and link them automatically based on their filenames.",
               })}
             </p>
           </div>

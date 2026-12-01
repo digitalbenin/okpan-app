@@ -131,7 +131,7 @@
                 <div class="mt-2">
                   <i class="bi bi-box me-2"></i>Objects: {metadata.counts.objects || 0} | 
                   <i class="bi bi-building ms-2 me-2"></i>Institutions: {metadata.counts.institutions || 0} | 
-                  <i class="bi bi-image ms-2 me-2"></i>Assets: {metadata.counts.assets || 0}
+                  <i class="bi bi-image ms-2 me-2"></i>{t("common.media-files", { fallback: "Media files" })}: {metadata.counts.assets || 0}
                 </div>
               {/if}
             </div>

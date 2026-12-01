@@ -158,13 +158,13 @@
                     <div>
                         <p class="fw-semibold mb-1 text-body">{t("default-fields.help-title", { fallback: "Mapping fields?" })}</p>
                         <div class="text-body-secondary fs-7">
-                            <p class="mb-3">{t("default-fields.help-desc-p1", { fallback: "Mapping fields is the step where you tell Okpan which field in your imported file corresponds to which field in your project, so the data lands in the right place and can be searched across institutions." })}</p>
+                            <p class="mb-3">{t("default-fields.help-desc-p1", { fallback: "Mapping fields is the step where you tell Ọkpan which field in your imported file corresponds to which field in your project, so the data lands in the right place and can be searched across institutions." })}</p>
                         </div>
                     </div>
                 </div>
                 <p class="mb-2 text-body-secondary text-uppercase" style="font-size: 12px; letter-spacing: 0.24px;">{t("default-fields.example-label", { fallback: "Example" })}</p>
                 <div class="bg-gray-200 rounded-3 p-3">
-                    <p class="mb-0 text-body-secondary" style="font-size: 14px;">{t("default-fields.help-example", { fallback: "Okpan has a \"Display status\" field. One institution exports this as \"On display\", another calls it \"Status\". In the mapping process you connect both to \"Display status\" — from then on, all objects share the same field regardless of how each source labelled it." })}</p>
+                    <p class="mb-0 text-body-secondary" style="font-size: 14px;">{t("default-fields.help-example", { fallback: "Ọkpan has a \"Display status\" field. One institution exports this as \"On display\", another calls it \"Status\". In the mapping process you connect both to \"Display status\" — from then on, all objects share the same field regardless of how each source labelled it." })}</p>
                 </div>
             </div>
         </div>

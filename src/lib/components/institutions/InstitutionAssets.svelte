@@ -161,8 +161,7 @@
   {/snippet}
   {#snippet toolbar()}
     <div class="col-auto fs-7">
-      {assets.totalCount}
-      {assets.totalCount === 1 ? t("common.media", { fallback: "media" }) : t("common.media", { fallback: "media" })}
+      {t("common.media-file-count", { fallback: "{{count}} media file | {{count}} media files", count: assets.totalCount ?? 0 })}
     </div>
     <div class="d-flex justify-content-end gap-2 flex-wrap">
       <BaseSelect items={statuses} bind:value={params.aLinked} as="button" inputClass="btn-transparent btn-sm border">

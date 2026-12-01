@@ -175,7 +175,7 @@
       <p class="mb-0 text-body-secondary">
         {t("import.upload-description", {
           fallback:
-            "Select the file that contains the list of objects you want to import. Okpan will read it and guide you through the rest.",
+            "Select the file that contains the list of objects you want to import. Ọkpan will read it and guide you through the rest.",
         })}
       </p>
     </div>
@@ -284,7 +284,7 @@
             <p class="mb-2">
               {t("import.supported-formats-description-p1", {
                 fallback:
-                  "Okpan accepts CSV, JSON, and XML files. CSV is the most common format — most museum databases and spreadsheet tools can export to it. JSON and XML are more structured formats often used by developer APIs or custom database exports.",
+                  "Ọkpan accepts CSV, TSV, Excel (XLSX), JSON, and XML files. CSV is the most common format — most museum databases and spreadsheet tools can export to it. JSON and XML are more structured formats often used by developer APIs or custom database exports.",
               })}
             </p>
             <p class="mb-0">

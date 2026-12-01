@@ -1,6 +1,9 @@
 <script>
+  import { getTranslationStore } from "$lib/stores/InterfaceTranslationStore.svelte.js";
   import BaseButton from "$lib/components/base/BaseButton.svelte";
   import { IconTrash, IconRefresh, IconClock } from "@tabler/icons-svelte";
+
+  const { t } = getTranslationStore();
 
   let {
     title,
@@ -57,7 +60,7 @@
                 <span class="d-block w-50">{snapshot.metadata.counts.institutions || 0} institutions</span>
                 </div>
                 <div class="d-flex gap-3 justify-content-between">
-                <span class="d-block w-50">{snapshot.metadata.counts.assets || 0} assets</span>
+                <span class="d-block w-50">{t("common.media-file-count", { fallback: "{{count}} media file | {{count}} media files", count: snapshot.metadata.counts.assets || 0 })}</span>
                 <span class="d-block w-50">{snapshot.metadata.counts.languages || 0} languages</span>
                 </div>
               </div>

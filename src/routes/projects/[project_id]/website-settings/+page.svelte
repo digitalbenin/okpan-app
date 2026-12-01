@@ -356,7 +356,7 @@
                                 {t('website-settings.help-desc-p1', { fallback: 'Configure how your project appears when exported as a public website. Set the title, description, and logo that visitors will see.' })}
                             </p>
                             <p class="mb-0">
-                                {t('website-settings.help-desc-p2', { fallback: 'Changes made here are reflected in the exported website, not in the Okpan application itself.' })}
+                                {t('website-settings.help-desc-p2', { fallback: 'Changes made here are reflected in the exported website, not in the Ọkpan application itself.' })}
                             </p>
                         </div>
                     </div>

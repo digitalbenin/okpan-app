@@ -33,7 +33,7 @@
       delete: t("common.delete", { fallback: "Delete" }),
       createdOn: t("project.created-on", { fallback: "Created on" }),
       objects: t("common.objects", { fallback: "Objects" }),
-      assets: t("common.assets", { fallback: "Assets" }),
+      assets: t("common.assets", { fallback: "Media files" }),
       institutions: t("common.institutions", { fallback: "Institutions" }),
       deleteProject: t("project.delete-project", { fallback: "Delete Project" }),
       deleteConfirmation: t("project.delete-confirmation", {

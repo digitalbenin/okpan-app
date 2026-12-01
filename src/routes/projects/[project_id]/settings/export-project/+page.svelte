@@ -65,7 +65,7 @@
           <div>
             <p class="fw-semibold mb-1 text-body">{t("export-project.help-title", { fallback: "How to open it?" })}</p>
             <div class="text-body-secondary fs-7">
-              <p class="mb-0">{t("export-project.help-desc", { fallback: "To reopen it, go to the Okpan home screen and select Import a project." })}</p>
+              <p class="mb-0">{t("export-project.help-desc", { fallback: "To reopen it, go to the Ọkpan home screen and select Import a project." })}</p>
             </div>
           </div>
         </div>

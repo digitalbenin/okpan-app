@@ -100,12 +100,12 @@
     <div class="bg-white rounded-3 p-4 d-flex flex-column gap-4">
       <div>
         <h3 class="mb-1">
-          {t("import-assets.match-title", { fallback: "Link assets to objects" })}
+          {t("import-assets.match-title", { fallback: "Link media files to objects" })}
         </h3>
         <p class="mb-0">
           {t("import-assets.match-description", {
             fallback:
-              "In this step you can link assets to the objects of your collection. The automatic linking tries to match the filename of the assets with the primary field of the objects you have imported.",
+              "Link media files to objects in your collection by matching filenames to object identifiers.",
           })}
         </p>
       </div>
@@ -116,7 +116,7 @@
         </p>
         <p class="mb-2">
           {t("import-assets.click-start-matching", {
-            fallback: "Select fields (optional) and click 'Start matching' to find object matches for your assets.",
+            fallback: "Select fields (optional) and click 'Start matching' to find object matches for your media files.",
           })}
         </p>
         <div class="w-100 d-flex align-items-start gap-3 p-0">
@@ -136,7 +136,7 @@
           {/if}
           <small class="text-body-secondary d-block mt-1">
             {t("import-assets.search-fields-hint", {
-              fallback: "Leave empty to search only in primary fields.",
+              fallback: "Leave empty to search only in the object identifier.",
             })}
           </small>
           </div>
@@ -170,7 +170,7 @@
       <div class="bg-white rounded-3 p-4 mt-4 d-flex flex-column gap-3">
         <div class="d-flex gap-3 align-items-center">
           <span class="text-body-secondary flex-shrink-0">
-            {wizard.mapping.filter((m) => m.object_ids?.length).length} {t("import.out-of", { fallback: "out of" })} {matchingSuggestions.length} {t("import-assets.assets-linked", { fallback: "assets are linked" })}
+            {wizard.mapping.filter((m) => m.object_ids?.length).length} {t("import.out-of", { fallback: "out of" })} {matchingSuggestions.length} {t("import-assets.assets-linked", { fallback: "media files are linked" })}
           </span>
           <div class="progress flex-grow-1" style="height: 6px;">
             <div
@@ -208,12 +208,12 @@
           <div class="text-body-secondary fs-7">
             <p class="mb-2">
               {t("import-assets.match-help-desc-p1", {
-                fallback: "Okpan tries to match each asset to an object by comparing the filename with the object identifier and any additional search fields you select.",
+                fallback: "Ọkpan tries to match each media file to an object by comparing the filename with the object identifier and any additional search fields you select.",
               })}
             </p>
             <p class="mb-0">
               {t("import-assets.match-help-desc-p2", {
-                fallback: "If a match isn't correct, click the edit button to change it manually. Assets that don't match any object can be linked later from the object page.",
+                fallback: "If a match isn't correct, click the edit button to change it manually. Media files that don't match any object can be linked later from the object page.",
               })}
             </p>
           </div>

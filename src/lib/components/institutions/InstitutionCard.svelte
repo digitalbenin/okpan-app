@@ -90,8 +90,7 @@
       <div class="d-flex align-items-center gap-1 flex-shrink-0">
         <IconPhoto size={16} class="text-body-secondary flex-shrink-0" />
         <span class="fs-7 text-body-secondary text-nowrap">
-          {institution.assetsCount}
-          {t("common.media")}
+          {t("common.media-file-count", { fallback: "{{count}} media file | {{count}} media files", count: institution.assetsCount ?? 0 })}
         </span>
       </div>
     </div>

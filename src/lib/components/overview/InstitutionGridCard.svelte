@@ -67,10 +67,7 @@
       </span>
       <span>
         <i class="bi bi-images me-1"></i>
-        {institution.assetsCount}
-        {institution.assetsCount === 1
-          ? t("common.asset", { fallback: "media" })
-          : t("common.assets", { fallback: "media" })}
+        {t("common.media-file-count", { fallback: "{{count}} media file | {{count}} media files", count: institution.assetsCount ?? 0 })}
       </span>
     </div>
   </div>

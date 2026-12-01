@@ -191,7 +191,7 @@
 
   <!-- Object Assets Section -->
   {#if object.objectsAssets && object.objectsAssets.length > 0}
-    <p class="mx-2 fw-bold mt-2 mb-1">{t("common.assets", { fallback: "Media" })}</p>
+    <p class="mx-2 fw-bold mt-2 mb-1">{t("common.assets", { fallback: "Media files" })}</p>
     <div class="mx-2 d-flex flex-row overflow-auto gap-2 p-1">
       {#each object.objectsAssets as link}
         <div style="width: 100px; height: 100px; flex: 0 0 100px;" class="border rounded overflow-hidden position-relative">

@@ -111,13 +111,11 @@
   size="xl"
 >
   {#snippet title()}
-    {t("import-assets.edit-link-title", { fallback: "Edit linked asset" })}
+    {t("import-assets.edit-link-title", { fallback: "Edit linked media file" })}
   {/snippet}
   {#snippet trigger()}
     <IconPencil size={14} />
-    {t("import-assets.edit-link", {
-      fallback: "Edit linked asset",
-    })}
+    {t("import-assets.edit-link-title", { fallback: "Edit linked media file" })}
   {/snippet}
   {#snippet description()}
     <span class="d-block mb-3">

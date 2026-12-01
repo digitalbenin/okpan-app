@@ -34,7 +34,7 @@
       key: "import",
       icon: IconFileImport,
       title: t("onboarding.import-project", { fallback: "Import a project" }),
-      description: t("onboarding.import-project-desc", { fallback: "Reopen an Okpan project file exported from this or another device." }),
+      description: t("onboarding.import-project-desc", { fallback: "Reopen an Ọkpan project file exported from this or another device." }),
       onClick: onImportProject,
       interactive: true
     },
@@ -50,7 +50,7 @@
       key: "tutorials",
       icon: IconSchool,
       title: t("onboarding.tutorials", { fallback: "Tutorials" }),
-      description: t("onboarding.tutorials-desc", { fallback: "Step-by-step guides to help you get the most out of Okpan. Opens in your browser." }),
+      description: t("onboarding.tutorials-desc", { fallback: "Step-by-step guides to help you get the most out of Ọkpan. Opens in your browser." }),
       onClick: null,
       interactive: false
     },
@@ -60,7 +60,7 @@
       title: sampleImporting
         ? t("onboarding.importing-sample", { fallback: "Downloading and importing the sample project…" })
         : t("onboarding.download-sample", { fallback: "Download a sample project" }),
-      description: t("onboarding.download-sample-desc", { fallback: "Explore Okpan with a ready-made example project, preloaded with data." }),
+      description: t("onboarding.download-sample-desc", { fallback: "Explore Ọkpan with a ready-made example project, preloaded with data." }),
       onClick: onDownloadSample,
       interactive: Boolean(onDownloadSample),
       disabled: sampleImporting

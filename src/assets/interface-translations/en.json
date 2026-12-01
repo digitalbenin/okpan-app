@@ -3,6 +3,31 @@
     "name":  "english",
     "translations":  [
                          {
+                             "namespace":  "project",
+                             "key":  "sync-media-files",
+                             "value":  "Project media files"
+                         },
+                         {
+                             "namespace":  "project",
+                             "key":  "sync-missing-media-files",
+                             "value":  "Missing media files"
+                         },
+                         {
+                             "namespace":  "import-assets",
+                             "key":  "upload-assets",
+                             "value":  "Add your media files"
+                         },
+                         {
+                             "namespace":  "import-assets",
+                             "key":  "match-assets",
+                             "value":  "Match your media files"
+                         },
+                         {
+                             "namespace":  "common",
+                             "key":  "media-file-count",
+                             "value":  "{{count}} media file | {{count}} media files"
+                         },
+                         {
                              "namespace":  "common",
                              "key":  "title",
                              "value":  "Data Connection Tool"
@@ -441,7 +466,7 @@
                          {
                              "namespace":  "common",
                              "key":  "assets",
-                             "value":  "Assets"
+                             "value":  "Media files"
                          },
                          {
                              "namespace":  "common",
@@ -486,7 +511,7 @@
                          {
                              "namespace":  "common",
                              "key":  "assets-percentage",
-                             "value":  "of assets linked to objects"
+                             "value":  "of media files linked to objects"
                          },
                          {
                              "namespace":  "common",
@@ -2482,7 +2507,7 @@
                          {
                              "namespace":  "common",
                              "key":  "select-institution-desc",
-                             "value":  "Please select an institution which the asset belongs to."
+                             "value":  "Select the institution the media files belong to."
                          },
                          {
                              "namespace":  "common",
@@ -2532,12 +2557,12 @@
                          {
                              "namespace":  "common",
                              "key":  "link-assets",
-                             "value":  "Link assets to objects"
+                             "value":  "Link media files to objects"
                          },
                          {
                              "namespace":  "common",
                              "key":  "link-assets-desc",
-                             "value":  "In this step you can link assets to the objects of your collection. The automatic linking try to match the filename of the assets with the primary field of the objects you have imported."
+                             "value":  "Link media files to objects in your collection by matching filenames to object identifiers."
                          },
                           {
                               "namespace":  "settings",
@@ -2577,7 +2602,7 @@
                            {
                                "namespace":  "onboarding",
                                "key":  "import-project-desc",
-                               "value":  "Reopen an Okpan project file exported from this or another device."
+                               "value":  "Reopen an Ọkpan project file exported from this or another device."
                            },
                            {
                                "namespace":  "onboarding",
@@ -2642,7 +2667,7 @@
                            {
                                "namespace":  "onboarding",
                                "key":  "download-sample-desc",
-                               "value":  "Explore Okpan with a ready-made example project, preloaded with data."
+                               "value":  "Explore Ọkpan with a ready-made example project, preloaded with data."
                            },
                            {
                                "namespace":  "onboarding",
@@ -2662,7 +2687,7 @@
                            {
                                "namespace":  "onboarding",
                                "key":  "tutorials-desc",
-                               "value":  "Step-by-step guides to help you get the most out of Okpan. Opens in your browser."
+                               "value":  "Step-by-step guides to help you get the most out of Ọkpan. Opens in your browser."
                            },
                            {
                                "namespace":  "onboarding",
@@ -2737,7 +2762,7 @@
                          {
                              "namespace":  "project",
                              "key":  "welcome-import-description",
-                             "value":  "Batch-load object records from CSV, JSON, or XML files to populate your project quickly."
+                             "value":  "Batch-load object records from CSV, TSV, Excel (XLSX), JSON, or XML files to populate your project quickly."
                          },
                          {
                              "namespace":  "project",
@@ -2772,7 +2797,7 @@
                          {
                              "namespace":  "export",
                              "key":  "about-description",
-                             "value":  "Export your project data as a file you can use outside Okpan \u2014 for analysis, sharing, or archiving. You can choose the format and filter exactly which objects to include before exporting."
+                             "value":  "Export your project data as a file you can use outside Ọkpan \u2014 for analysis, sharing, or archiving. You can choose the format and filter exactly which objects to include before exporting."
                          },
                          {
                              "namespace":  "export",
@@ -2972,7 +2997,7 @@
                          {
                              "namespace":  "export-website",
                              "key":  "help-desc-p2",
-                             "value":  "Once you have exported your files, follow our step-by-step tutorial on the Okpan website to complete the publication."
+                             "value":  "Once you have exported your files, follow our step-by-step tutorial on the Ọkpan website to complete the publication."
                          },
                          {
                              "namespace":  "export-website",
@@ -3163,7 +3188,7 @@
                          {
                              "namespace":  "research-fields",
                              "key":  "help-example",
-                             "value":  "Okpan already includes a \"Display status\" mapping field to track whether an object is on display or in storage. But your project also needs to record the date the object was first displayed. You add a custom field \"Date on display\"."
+                             "value":  "Ọkpan already includes a \"Display status\" mapping field to track whether an object is on display or in storage. But your project also needs to record the date the object was first displayed. You add a custom field \"Date on display\"."
                          },
 
                          {
@@ -3179,7 +3204,7 @@
                          {
                              "namespace":  "default-fields",
                              "key":  "help-desc-p1",
-                             "value":  "Mapping fields is the step where you tell Okpan which field in your imported file corresponds to which field in your project, so the data lands in the right place and can be searched across institutions."
+                             "value":  "Mapping fields is the step where you tell Ọkpan which field in your imported file corresponds to which field in your project, so the data lands in the right place and can be searched across institutions."
                          },
                          {
                              "namespace":  "default-fields",
@@ -3189,7 +3214,7 @@
                          {
                              "namespace":  "default-fields",
                              "key":  "help-example",
-                             "value":  "Okpan has a \"Display status\" field. One institution exports this as \"On display\", another calls it \"Status\". In the mapping process you connect both to \"Display status\" — from then on, all objects share the same field regardless of how each source labelled it."
+                             "value":  "Ọkpan has a \"Display status\" field. One institution exports this as \"On display\", another calls it \"Status\". In the mapping process you connect both to \"Display status\" — from then on, all objects share the same field regardless of how each source labelled it."
                          },
 
                          {
@@ -3475,7 +3500,7 @@
                          {
                              "namespace":  "export-project",
                              "key":  "help-desc",
-                             "value":  "To reopen it, go to the Okpan home screen and select Import a project."
+                             "value":  "To reopen it, go to the Ọkpan home screen and select Import a project."
                          },
                          {
                              "namespace":  "import",
@@ -3490,7 +3515,7 @@
                          {
                              "namespace":  "import",
                              "key":  "upload-description",
-                             "value":  "Select the file that contains the list of objects you want to import. Okpan will read it and guide you through the rest."
+                             "value":  "Select the file that contains the list of objects you want to import. Ọkpan will read it and guide you through the rest."
                          },
                          {
                              "namespace":  "import",
@@ -3520,7 +3545,7 @@
                          {
                              "namespace":  "import",
                              "key":  "supported-formats-description-p1",
-                             "value":  "Okpan accepts CSV, JSON, and XML files. CSV is the most common format \u2014 most museum databases and spreadsheet tools can export to it. JSON and XML are more structured formats often used by developer APIs or custom database exports."
+                             "value":  "Ọkpan accepts CSV, TSV, Excel (XLSX), JSON, and XML files. CSV is the most common format \u2014 most museum databases and spreadsheet tools can export to it. JSON and XML are more structured formats often used by developer APIs or custom database exports."
                          },
                          {
                              "namespace":  "import",
@@ -3535,12 +3560,12 @@
                          {
                              "namespace":  "import",
                              "key":  "how-to-fill-desc-p1",
-                             "value":  "Connect the columns in your file to the fields in Okpan. Your file may call things differently \u2014 \"Medium\" instead of \"Material\", for example."
+                             "value":  "Connect the columns in your file to the fields in Ọkpan. Your file may call things differently \u2014 \"Medium\" instead of \"Material\", for example."
                          },
                          {
                              "namespace":  "import",
                              "key":  "how-to-fill-desc-p2",
-                             "value":  "Okpan suggests matches automatically, but always review them. Columns you don't need can be not imported."
+                             "value":  "Ọkpan suggests matches automatically, but always review them. Columns you don't need can be not imported."
                          },
                          {
                              "namespace":  "import",
@@ -3565,7 +3590,7 @@
                          {
                              "namespace":  "import",
                              "key":  "identifier-help-desc-p2",
-                             "value":  "Okpan uses this to tell objects apart and to update existing records safely if you re-import the same file in the future."
+                             "value":  "Ọkpan uses this to tell objects apart and to update existing records safely if you re-import the same file in the future."
                          },
                          {
                              "namespace":  "import",
@@ -3700,7 +3725,7 @@
                          {
                              "namespace":  "import",
                              "key":  "match-fields-description",
-                             "value":  "Your file has columns with its own names. Tell Okpan which column corresponds to which field so the data ends up in the right place. Okpan has already suggested matches \u2014 review and correct them if needed."
+                             "value":  "Your file has columns with its own names. Tell Ọkpan which column corresponds to which field so the data ends up in the right place. Ọkpan has already suggested matches \u2014 review and correct them if needed."
                          },
                          {
                              "namespace":  "import",
@@ -3710,7 +3735,7 @@
                          {
                              "namespace":  "import",
                              "key":  "change-linked-asset",
-                             "value":  "Change the linked asset for"
+                             "value":  "Change the linked media file for"
                          },
                          {
                              "namespace":  "import",
@@ -3840,7 +3865,7 @@
                          {
                              "namespace":  "import",
                              "key":  "match-start",
-                             "value":  "Match your columns to Okpan fields"
+                             "value":  "Match your columns to Ọkpan fields"
                          },
                          {
                              "namespace":  "import",
@@ -3945,12 +3970,12 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "begin",
-                             "value":  "Begin assets import and matching"
+                             "value":  "Import and match media files"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "description",
-                             "value":  "This page allows you to import assets into your project."
+                             "value":  "This page allows you to import media files into your project."
                          },
                          {
                              "namespace":  "import-assets",
@@ -3960,7 +3985,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "click-start-matching",
-                             "value":  "Select fields (optional) and click 'Start matching' to find object matches for your assets."
+                             "value":  "Select fields (optional) and click 'Start matching' to find object matches for your media files."
                          },
                          {
                              "namespace":  "import-assets",
@@ -3970,7 +3995,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "search-fields-hint",
-                             "value":  "Leave empty to search only in primary fields."
+                             "value":  "Leave empty to search only in the object identifier."
                          },
                          {
                              "namespace":  "import-assets",
@@ -3990,7 +4015,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "select-institution-desc",
-                             "value":  "Please select an institution which the asset belongs to."
+                             "value":  "Select the institution the media files belong to."
                          },
                          {
                              "namespace":  "import-assets",
@@ -4000,7 +4025,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "institution-help-desc-p1",
-                             "value":  "Choose the institution that owns or manages the assets you are about to import. This helps Okpan organise your media files and link them to the right objects later."
+                             "value":  "Choose the institution that owns or manages the media files you are about to import. This helps Ọkpan organise your media files and link them to the right objects later."
                          },
                          {
                              "namespace":  "import-assets",
@@ -4050,7 +4075,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "upload-help-desc",
-                             "value":  "Select the image files you want to import from your computer. You can select multiple files at once. Instead of uploading images one by one on each object page, this process lets Okpan match and link them automatically based on their filenames."
+                             "value":  "Select the image files you want to import from your computer. You can select multiple files at once. Instead of uploading images one by one on each object page, this process lets Ọkpan match and link them automatically based on their filenames."
                          },
                          {
                              "namespace":  "import-assets",
@@ -4065,12 +4090,12 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "match-title",
-                             "value":  "Link assets to objects"
+                             "value":  "Link media files to objects"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "match-description",
-                             "value":  "In this step you can link assets to the objects of your collection. The automatic linking tries to match the filename of the assets with the primary field of the objects you have imported."
+                             "value":  "Link media files to objects in your collection by matching filenames to object identifiers."
                          },
                          {
                              "namespace":  "import-assets",
@@ -4080,27 +4105,27 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "match-help-desc-p1",
-                             "value":  "Okpan tries to match each asset to an object by comparing the filename with the object identifier and any additional search fields you select."
+                             "value":  "Ọkpan tries to match each media file to an object by comparing the filename with the object identifier and any additional search fields you select."
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "match-help-desc-p2",
-                             "value":  "If a match isn't correct, click the edit button to change it manually. Assets that don't match any object can be linked later from the object page."
+                             "value":  "If a match isn't correct, click the edit button to change it manually. Media files that don't match any object can be linked later from the object page."
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "assets-linked",
-                             "value":  "assets are linked"
+                             "value":  "media files are linked"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "edit-link-title",
-                             "value":  "Edit linked asset"
+                             "value":  "Edit linked media file"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "change-linked-asset",
-                             "value":  "Change the linked asset for"
+                             "value":  "Change the linked media file for"
                          },
                          {
                              "namespace":  "import-assets",
@@ -4160,12 +4185,12 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "assets-will-be-imported-stat",
-                             "value":  "Assets will be imported"
+                             "value":  "Media files will be imported"
                          },
                          {
                              "namespace":  "import-assets",
                              "key":  "assets-will-be-linked-stat",
-                             "value":  "Assets will be linked to objects"
+                             "value":  "Media files will be linked to objects"
                          },
                          {
                              "namespace":  "import-assets",
@@ -4175,7 +4200,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "table-asset-name",
-                             "value":  "Asset name"
+                             "value":  "Media file name"
                          },
                          {
                              "namespace":  "import-assets",
@@ -4190,7 +4215,7 @@
                          {
                              "namespace":  "import-assets",
                              "key":  "import-assets-btn",
-                             "value":  "Import {{count}} asset | Import {{count}} assets"
+                             "value":  "Import {{count}} media file | Import {{count}} media files"
                          },
                          {
                              "namespace":  "import-assets",
@@ -4220,7 +4245,7 @@
                          {
                              "namespace":  "website-settings",
                              "key":  "help-desc-p2",
-                             "value":  "Changes made here are reflected in the exported website, not in the Okpan application itself."
+                             "value":  "Changes made here are reflected in the exported website, not in the Ọkpan application itself."
                          },
                          {
                              "namespace":  "website-settings",
@@ -4425,7 +4450,7 @@
                          {
                              "namespace":  "settings",
                              "key":  "backup_counts",
-                             "value":  "Objects: {{objects}} | Assets: {{assets}}"
+                             "value":  "Objects: {{objects}} | Media files: {{assets}}"
                          },
                          {
                              "namespace":  "settings",
@@ -4545,7 +4570,7 @@
                          {
                              "namespace":  "common",
                              "key":  "no-assets-found",
-                             "value":  "No assets found."
+                             "value":  "No media files found."
                          },
                          {
                              "namespace":  "common",
@@ -4695,17 +4720,17 @@
                          {
                              "namespace":  "institutions",
                              "key":  "delete-related-data-warning",
-                             "value":  "All related data (objects, assets, datasources, etc.) will also be permanently deleted."
+                             "value":  "All related data (objects, media files, datasources, etc.) will also be permanently deleted."
                          },
                          {
                              "namespace":  "common",
                              "key":  "bulk-edit-asset-metadata",
-                             "value":  "Bulk edit asset metadata"
+                             "value":  "Bulk edit media metadata"
                          },
                          {
                              "namespace":  "common",
                              "key":  "no-assets-selected",
-                             "value":  "No assets selected."
+                             "value":  "No media files selected."
                          },
                          {
                              "namespace":  "common",
@@ -4745,7 +4770,7 @@
                          {
                              "namespace":  "common",
                              "key":  "confirm-delete-asset",
-                             "value":  "Are you sure you want to delete this asset? This action cannot be undone."
+                             "value":  "Are you sure you want to delete this media file? This action cannot be undone."
                          },
                          {
                              "namespace":  "common",

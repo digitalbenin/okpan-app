@@ -3,6 +3,7 @@
   import { watch } from "runed";
   import { page } from "$app/state";
   import BaseDropdownMenu from "$lib/components/base/BaseDropdownMenu.svelte";
+  import { getTranslationStore } from "$lib/stores/InterfaceTranslationStore.svelte.js";
   import { getUserPresenceStore } from "$lib/stores/UserPresenceStore.svelte.js";
   import { getAssetSyncStore } from "$lib/stores/AssetSyncStore.svelte.js";
   import { getNetworkStatusStore } from "$lib/stores/NetworkStatusStore.svelte.js";
@@ -10,6 +11,7 @@
 
   let { projectId = null } = $props();
 
+  const { t } = getTranslationStore();
   const userPresenceStore = getUserPresenceStore();
   const userPresenceState = userPresenceStore.userPresenceState;
   const currentUsername = $derived(userPresenceState.username || "Anonymous");
@@ -163,7 +165,7 @@
             </div>
 
             <div class="d-flex align-items-center justify-content-between">
-              <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-images"></i> Project Assets</span>
+              <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-images"></i> {t("project.sync-media-files", { fallback: "Project media files" })}</span>
               <span class="sync-status-count rounded-pill">{presentAssetsCount}</span>
             </div>
 
@@ -173,7 +175,7 @@
             </div>
 
             <div class="d-flex align-items-center justify-content-between">
-              <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-exclamation-triangle"></i> Missing Assets</span>
+              <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-exclamation-triangle"></i> {t("project.sync-missing-media-files", { fallback: "Missing media files" })}</span>
               <span class="sync-status-count rounded-pill">{missingAssetsCount}</span>
             </div>
 

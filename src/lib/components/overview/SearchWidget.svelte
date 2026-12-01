@@ -28,7 +28,7 @@
       label: t("common.institutions", { fallback: "Institutions" }),
     },
     { value: "objects", label: t("common.objects", { fallback: "Objects" }) },
-    { value: "assets", label: t("common.assets", { fallback: "Assets" }) },
+    { value: "assets", label: t("common.assets", { fallback: "Media files" }) },
   ]);
 
   // svelte-ignore state_referenced_locally
